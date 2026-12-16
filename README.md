@@ -31,15 +31,17 @@ python --version
 ## ▶️ Utilisation
 Lancer le script avec :  
 ```bash
-python simulateur.py
+python numlock.py
 ```
 
 - Par défaut, l’activité est simulée toutes les **120 secondes**.  
-- Tu peux modifier l’intervalle en passant un argument :  
+- Tu peux modifier l’intervalle (entier ≥ 1, en secondes) en passant un argument :  
   ```bash
-  python simulateur.py 60
+  python numlock.py 60
   ```
   *(ici toutes les 60 secondes)*  
+- Aide : `python numlock.py --help`  
+- Num Lock est basculé deux fois à chaque impulsion : son état initial est toujours conservé, même en cas d’arrêt avec `Ctrl + C`.  
 
 ---
 
@@ -54,6 +56,24 @@ python simulateur.py
 
 ## 🛑 Arrêt
 Appuyer sur **Ctrl + C** pour stopper proprement le programme.  
+
+---
+
+## 📦 Créer un exécutable Windows (optionnel)
+Pour obtenir un `.exe` autonome avec l’icône du projet :  
+```bash
+pip install pyinstaller
+pyinstaller --onefile --icon numlock.ico numlock.py
+```
+L’exécutable est généré dans `dist/numlock.exe`.  
+
+---
+
+## 🧪 Tests
+Les tests utilisent uniquement la bibliothèque standard et simulent l’API Windows (ils tournent donc sur tous les systèmes) :  
+```bash
+python -m unittest -v
+```
 
 ---
 
